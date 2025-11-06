@@ -12,9 +12,11 @@ import {
   LogOut
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '../hooks/useAuth';
 
 const Sidebar = ({ activeSection, setActiveSection }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const { signOut, user } = useAuth();
 
   const menuItems = [
     { id: 'dashboard', label: 'لوحة التحكم', icon: Home },
@@ -25,6 +27,12 @@ const Sidebar = ({ activeSection, setActiveSection }) => {
     { id: 'reports', label: 'التقارير', icon: FileText },
     { id: 'settings', label: 'الإعدادات', icon: Settings },
   ];
+
+  const handleLogout = async () => {
+    if (window.confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+      await signOut();
+    }
+  };
 
   return (
     <>
@@ -104,18 +112,25 @@ const Sidebar = ({ activeSection, setActiveSection }) => {
           {!isCollapsed && (
             <div className="mb-3">
               <div className="flex items-center space-x-3 space-x-reverse">
-                <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                  <Users className="w-4 h-4 text-gray-600" />
+                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                  <span className="text-white text-sm font-medium">
+                    {user?.displayName?.charAt(0) || user?.email?.charAt(0) || 'م'}
+                  </span>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-900">مدير النظام</p>
-                  <p className="text-xs text-gray-600">abdlelah2024@gmail.com</p>
+                  <p className="text-sm font-medium text-gray-900">
+                    {user?.displayName || 'مدير النظام'}
+                  </p>
+                  <p className="text-xs text-gray-600">
+                    {user?.email || 'abdlelah2024@gmail.com'}
+                  </p>
                 </div>
               </div>
             </div>
           )}
           <Button
             variant="ghost"
+            onClick={handleLogout}
             className={`w-full text-red-600 hover:bg-red-50 ${isCollapsed ? 'justify-center' : 'justify-start'}`}
           >
             <LogOut className="w-4 h-4" />

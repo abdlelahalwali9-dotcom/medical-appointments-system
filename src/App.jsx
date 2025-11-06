@@ -1,12 +1,17 @@
 import React, { useState } from 'react';
+import { AuthProvider } from './hooks/useAuth';
+import ProtectedRoute from './components/ProtectedRoute';
 import Dashboard from './components/Dashboard';
 import Appointments from './components/Appointments';
 import Patients from './components/Patients';
+import Doctors from './components/Doctors';
 import WaitingList from './components/WaitingList';
+import Reports from './components/Reports';
+import Settings from './components/Settings';
 import Sidebar from './components/Sidebar';
 import './App.css';
 
-function App() {
+function AppContent() {
   const [activeSection, setActiveSection] = useState('dashboard');
 
   const renderContent = () => {
@@ -18,13 +23,13 @@ function App() {
       case 'patients':
         return <Patients />;
       case 'doctors':
-        return <div className="p-6"><h1 className="text-2xl font-bold">إدارة الأطباء</h1><p>قريباً...</p></div>;
+        return <Doctors />;
       case 'waiting':
         return <WaitingList />;
       case 'reports':
-        return <div className="p-6"><h1 className="text-2xl font-bold">التقارير</h1><p>قريباً...</p></div>;
+        return <Reports />;
       case 'settings':
-        return <div className="p-6"><h1 className="text-2xl font-bold">الإعدادات</h1><p>قريباً...</p></div>;
+        return <Settings />;
       default:
         return <Dashboard />;
     }
@@ -37,6 +42,16 @@ function App() {
         {renderContent()}
       </main>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <ProtectedRoute>
+        <AppContent />
+      </ProtectedRoute>
+    </AuthProvider>
   );
 }
 
