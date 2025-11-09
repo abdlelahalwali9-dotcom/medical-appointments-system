@@ -5,13 +5,13 @@ import { getAuth } from 'firebase/auth';
 import { getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
-  // هذه الإعدادات يجب الحصول عليها من Firebase Console
-  apiKey: "your-api-key",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project-id",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "your-app-id"
+  apiKey: "AIzaSyDVO9gdl9hiqJvW3Td2smfJTxVn1tKDfCU",
+  authDomain: "medical-appointments-sys-e45de.firebaseapp.com",
+  projectId: "medical-appointments-sys-e45de",
+  storageBucket: "medical-appointments-sys-e45de.firebasestorage.app",
+  messagingSenderId: "1034051190510",
+  appId: "1:1034051190510:web:6d3c13361f616399537dff",
+  measurementId: "G-ET78WZNMPS"
 };
 
 // Initialize Firebase
